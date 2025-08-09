@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <title>Page Diff API - Веб интерфейс</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 2em;
+            max-width: 900px;
+        }
+        textarea, input[type="text"] {
+            width: 100%;
+            font-family: monospace;
+            margin-bottom: 1em;
+            padding: 0.5em;
+            font-size: 14px;
+        }
+        label {
+            font-weight: bold;
+        }
+        .diff-output {
+            white-space: pre-wrap;
+            background: #f9f9f9;
+            padding: 1em;
+            border: 1px solid #ccc;
+            margin-top: 1em;
+        }
+        .error {
+            color: red;
+            font-weight: bold;
+            margin-bottom: 1em;
+        }
+        .images {
+            display: flex;
+            gap: 1em;
+            margin-top: 1em;
+        }
+        .images img {
+            max-width: 45%;
+            border: 1px solid #ccc;
+        }
+        button {
+            padding: 0.6em 1.2em;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Page Diff API - Веб интерфейс</h1>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post">
+        <label for="reference_url">Эталонный URL (только для информации):</label>
+        <input type="text" id="reference_url" name="reference_url" value="{{ reference_url }}" placeholder="https://example.com" />
+
+        <label for="reference_html">Эталонный HTML:</label>
+        <textarea id="reference_html" name="reference_html" rows="6" required>{{ reference_html }}</textarea>
+
+        <label for="compare_html">Сравниваемый HTML:</label>
+        <textarea id="compare_html" name="compare_html" rows="6" required>{{ compare_html }}</textarea>
+
+        <label for="reference_img_base64">Эталонное изображение (Base64):</label>
+        <textarea id="reference_img_base64" name="reference_img_base64" rows="4">{{ reference_img_base64 }}</textarea>
+
+        <label for="compare_img_base64">Сравниваемое изображение (Base64):</label>
+        <textarea id="compare_img_base64" name="compare_img_base64" rows="4">{{ compare_img_base64 }}</textarea>
+
+        <button type="submit">Сравнить</button>
+    </form>
+
+    {% if diff_h1 %}
+        <h2>Результат сравнения H1</h2>
+        <div class="diff-output">{{ diff_h1 }}</div>
+    {% endif %}
+
+    {% if img_diff %}
+        <h2>Результат сравнения изображений</h2>
+        <p>{{ img_diff }}</p>
+        <div class="images">
+            {% if reference_img_base64 %}
+                <div>
+                    <strong>Эталонное изображение:</strong><br />
+                    <img src="data:image/png;base64,{{ reference_img_base64 }}" alt="Reference Image" />
+                </div>
+            {% endif %}
+            {% if compare_img_base64 %}
+                <div>
+                    <strong>Сравниваемое изображение:</strong><br />
+                    <img src="data:image/png;base64,{{ compare_img_base64 }}" alt="Compared Image" />
+                </div>
+            {% endif %}
+        </div>
+    {% endif %}
+</body>
+</html>

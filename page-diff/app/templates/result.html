@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Сравнение H1</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        .url {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 5px;
+        }
+        .block {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .highlight {
+            background: #fff8dc;
+            padding: 5px;
+            border-radius: 4px;
+        }
+        mark {
+            background-color: #ff4d4f;
+            color: white;
+            padding: 0 2px;
+            border-radius: 2px;
+        }
+        .section-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Сравнение заголовков H1</h1>
+
+<div class="block">
+    <div class="url"><strong>Эталонная страница:</strong> {{ base_url }}</div>
+    <div class="section-title">Оригинальный H1:</div>
+    <div class="highlight">{{ base_h1|safe }}</div>
+</div>
+
+{% for result in results %}
+<div class="block">
+    <div class="url"><strong>Сравниваемая страница:</strong> {{ result.url }}</div>
+
+    <div class="section-title">H1 с оригинала (подсвечены отличия):</div>
+    <div class="highlight">{{ result.highlighted_base|safe }}</div>
+
+    <div class="section-title">H1 со страницы для сравнения (подсвечены отличия):</div>
+    <div class="highlight">{{ result.highlighted_compare|safe }}</div>
+</div>
+{% endfor %}
+
+<div class="card">
+    <h2>Сравнение изображений</h2>
+    <div class="image-compare">
+        <div>
+            <h3>Эталон</h3>
+            {% if base_data.image_url %}
+                <img src="{{ base_data.image_url }}" alt="Эталонное изображение" style="max-width:200px;">
+            {% else %}
+                <p>[Изображение не найдено]</p>
+            {% endif %}
+        </div>
+        <div>
+            <h3>Сравниваемая страница</h3>
+            {% if result.compare_data.image_url %}
+                <img src="{{ result.compare_data.image_url }}" alt="Изображение для сравнения" style="max-width:200px;">
+            {% else %}
+                <p>[Изображение не найдено]</p>
+            {% endif %}
+        </div>
+    </div>
+    <p>
+        {% if result.image_match %}
+            ✅ Изображения совпадают
+        {% else %}
+            ❌ Изображения отличаются
+        {% endif %}
+    </p>
+</div>
+
+
+</body>
+</html>

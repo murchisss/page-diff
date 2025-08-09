@@ -1,0 +1,127 @@
+/* app/static/style.css */
+:root{
+  --bg:#f7f9fb;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --accent:#2b6cb0;
+  --accent-2:#27ae60;
+  --mark-bg:#fff3bf;
+  --mark-color:#b75e00;
+  --card-border: rgba(15,23,42,0.06);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  background:var(--bg);
+  color:#1f2937;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding:24px;
+}
+
+/* Контейнер страницы */
+.container{
+  max-width:980px;
+  margin: 18px auto;
+  padding: 22px;
+}
+
+/* Карточка(форма/результат) */
+.card{
+  background:var(--card);
+  border:1px solid var(--card-border);
+  border-radius:12px;
+  padding:20px;
+  box-shadow: 0 6px 20px rgba(2,6,23,0.04);
+  margin-bottom:18px;
+}
+
+/* Заголовки */
+h1{font-size:1.6rem;margin:0 0 12px}
+h2{font-size:1.15rem;margin:0 0 8px;color:var(--accent)}
+h3{font-size:1rem;margin:0 0 6px;color:#263238}
+
+/* Ссылка-URL */
+.url{
+  font-size:0.95rem;color:var(--muted);word-break:break-all;margin-bottom:10px;
+}
+
+/* Блоки с текстами */
+.base-text, .compare-text, .highlight, .ai-report{
+  padding:12px;
+  border-radius:8px;
+  white-space:pre-wrap;
+  line-height:1.45;
+  font-size:0.98rem;
+}
+
+/* Эталонный текст */
+.base-text{
+  background:#f1f5f9;
+  border-left:4px solid var(--accent);
+  color:#0f172a;
+  margin-bottom:10px;
+}
+
+/* Сравниваемая страница (зелёный акцент) */
+.compare-text{
+  background:#eefaf0;
+  border-left:4px solid var(--accent-2);
+  color:#05281b;
+  margin-bottom:10px;
+}
+
+/* Общая подсветка (используется для обёртки) */
+.highlight{
+  background:#fff8e6;
+  border-left:4px solid #f6c85f;
+  color:#5b3b00;
+  margin-bottom:10px;
+}
+
+/* <mark> для подсветки символов/слов */
+mark{
+  background:var(--mark-bg);
+  color:var(--mark-color);
+  padding:0.08em 0.28em;
+  border-radius:3px;
+  font-weight:600;
+}
+
+/* Блок AI-анализа */
+.ai-report{
+  background:#f0f7ff;
+  border:1px solid rgba(43,108,176,0.12);
+  color:#08345b;
+  margin-top:18px;
+}
+
+/* Кнопка назад / действия */
+.btn {
+  display:inline-block;
+  padding:10px 14px;
+  border-radius:8px;
+  background:var(--accent);
+  color:white;
+  text-decoration:none;
+  font-weight:600;
+  margin-top:12px;
+}
+.btn.secondary{
+  background:#eef2f7;color:var(--accent);
+  border:1px solid rgba(43,108,176,0.08);
+}
+
+/* Списки в результатах */
+.results-list{list-style:none;padding-left:0;margin:0;}
+.results-list li{margin-bottom:12px;}
+
+/* Мобильная адаптация */
+@media (max-width:640px){
+  .container{padding:14px}
+  .card{padding:14px}
+  h1{font-size:1.2rem}
+}

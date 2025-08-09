@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Сравнение страниц</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <div class="container">
+        <h1>Сравнение страниц</h1>
+        <form action="/compare" method="post">
+            <label for="base_url">Эталонная страница (base URL):</label>
+            <input type="url" id="base_url" name="base_url" placeholder="https://example.com" required />
+
+            <label for="compare_url_1">Сравниваемая страница 1:</label>
+            <input type="url" id="compare_url_1" name="compare_url_1" placeholder="https://example.com/page1" />
+
+            <label for="compare_url_2">Сравниваемая страница 2:</label>
+            <input type="url" id="compare_url_2" name="compare_url_2" placeholder="https://example.com/page2" />
+
+            <label for="compare_url_3">Сравниваемая страница 3:</label>
+            <input type="url" id="compare_url_3" name="compare_url_3" placeholder="https://example.com/page3" />
+
+            <button type="submit">Сравнить</button>
+        </form>
+    </div>
+</body>
+</html>
